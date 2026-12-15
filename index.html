@@ -143,13 +143,13 @@ section{padding:38px 0}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .plan{background:#fff;border:1.5px solid #cfeee4;border-radius:18px;padding:14px;display:flex;flex-direction:column;position:relative}
 .plan h3{font-size:12px;letter-spacing:1.5px;color:var(--teal);font-weight:800;text-transform:uppercase}
-.plan .vnd{font-family:Sora,sans-serif;font-weight:800;font-size:20px;margin-top:8px;line-height:1.05;letter-spacing:-.5px}
+.plan .vnd{font-family:Sora,sans-serif;font-weight:800;font-size:24px;margin-top:8px;line-height:1.05;letter-spacing:-.5px}.plan .vnd .u{font-family:'Manrope';font-size:12px;font-weight:700;color:var(--mut);letter-spacing:0;white-space:nowrap}.plan.hl .vnd .u{color:var(--mint2)}
 .plan .vnd small{display:block;font-size:11.5px;font-family:'Manrope';font-weight:700;color:var(--mut);letter-spacing:0;margin-top:3px}
-.plan .usd{font-weight:800;color:var(--teal);font-size:14px;margin-top:6px}
+.plan .usd{font-weight:700;color:var(--mut);font-size:12px;margin-top:4px}
 .plan ul{list-style:none;margin-top:10px;font-size:12.5px;font-weight:600;display:grid;gap:5px}
 .plan li:before{content:'\2713 ';color:var(--teal);font-weight:800}
 .plan.hl{background:linear-gradient(160deg,var(--e1),var(--e2));color:#fff;border-color:var(--mint)}
-.plan.hl h3,.plan.hl .usd,.plan.hl li:before{color:var(--mint)}.plan.hl .vnd small{color:var(--mint2)}
+.plan.hl h3,.plan.hl li:before{color:var(--mint)}.plan.hl .usd{color:var(--mint2)}.plan.hl .vnd small{color:var(--mint2)}
 .badge{position:absolute;top:-10px;right:10px;background:var(--mint);color:var(--e0);font-size:10.5px;font-weight:800;border-radius:20px;padding:3px 10px;letter-spacing:.5px}
 .econ{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .econ div{background:#e1f7ef;border-radius:14px;padding:10px 8px;text-align:center}
@@ -202,7 +202,7 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
 <section id="problem"><div class="wrap">
   <div class="sh"><span class="n">01</span><h2>The problem: a trust gap in a booming market</h2><span class="l"></span></div>
   <div class="stats">
-    <div class="stat"><div class="v">291.6 <small>trn VND</small></div><p>Sales on Vietnam's top 4 marketplaces, H1 2026, up 44.11%. 613,800 shops received orders.</p><div class="src">Metric via CafeF, 27/07/2026 [1]</div></div>
+    <div class="stat"><div class="v">US$11.1 <small>bn</small></div><p>Sales on Vietnam's top 4 marketplaces, H1 2026, up 44.11% (reported as VND 291.6 trn). 613,800 shops received orders.</p><div class="src">Metric via CafeF, 27/07/2026 [1]. USD is our conversion at the rate in the footer.</div></div>
     <div class="stat"><div class="v">2.79% <small>of shops</small></div><p>Mall shops on Shopee, Lazada and TikTok Shop earn 34.2% of sales (H1 2026).</p><div class="src">Metric via CafeF / Fibre2Fashion [1][2]</div></div>
     <div class="stat hl"><div class="v">60%</div><p>of US online shoppers would trust a product less if they knew its photos were AI-generated.</p><div class="src">Baymard, n = 2,273, via PetaPixel, 03/11/2026 [3]</div></div>
     <div class="stat hl"><div class="v">49%</div><p>of consumers say AI-made product images lower their trust in the brand.</p><div class="src">VML, 28,000 people, State of AI Marketing, 17/09/2026 [4]</div></div>
@@ -279,11 +279,11 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
   <p class="lead">Quotas count approved images (passed the Fidelity Check and approved by the seller), not attempts. Proposed prices, to be tested with sellers.</p>
   <div class="plans" id="plans"></div>
   <div class="econ">
-    <div><b>54.4%</b><span>Basic gross margin at full use</span></div>
-    <div><b>96</b><span>Basic customers to break even (72 at 60% use)</span></div>
-    <div><b id="costG">VND 900</b><span>assumed AI cost per generation, 3 attempts per approved image</span></div>
+    <div><b>54.4%</b><span>Basic gross margin at full use: <span id="gmU"></span> per customer per month</span></div>
+    <div><b>96</b><span>Basic customers to break even (72 at 60% use), covering <span id="fixU"></span> fixed cost per month</span></div>
+    <div><b id="costG"></b><span>assumed AI cost per generation, 3 attempts per approved image</span></div>
   </div>
-  <p class="note">Team assumptions (fixed cost VND 15 million per month, estimate). AI cost basis: Gemini 3.1 Flash Lite Image, US$0.0336 per 1K image [7]. Margin range 89.0% to 11.4% across US$0.008 to US$0.067 per generation (VND 210 to 1,758).</p>
+  <p class="note" id="econNote"></p>
   <p class="honest">Honest line: we are not the cheapest per image. We compete on trust and rule-readiness, not on price.</p>
 </div></section>
 
@@ -307,7 +307,7 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
   <p>Ho Chi Minh City University of Economics and Finance (UEF), Vietnam</p>
   <p>IDPC 2026 · DigiBiZ Fiesta 2026 · Universitas Muhammadiyah Yogyakarta · Theme: Digital Entrepreneurship: Building a Sustainable Tomorrow</p>
   <hr class="sep">
-  <p class="small"><b>Currency:</b> USD amounts use VND <span id="rateTxt"></span> per USD, the Vietcombank selling rate on 15/12/2026 [8]. Conversions are rounded and for reference only.</p>
+  <p class="small"><b>Currency:</b> USD is the main unit. US$1 = 26,180 VND (Vietcombank selling rate, 15/12/2026) [8] ≈ 18,421 IDR (Bank Indonesia JISDOR, 14/12/2026, the latest published rate) [9]. VND and IDR figures are secondary conversions, rounded and for reference only.</p>
   <p class="small">This is a concept prototype built for the competition. Prices are proposed, costs are team assumptions, and the checks shown are a design mock-up. Photos in the demo are AI-generated for illustration.</p>
   <ol>
     <li>CafeF (Metric data), 27/07/2026. <a href="https://cafef.vn/moi-ngay-co-khoang-420-shop-len-san-tmdt-viet-nua-dau-nam-bo-tui-gan-292000-ty-dong-188260727134515573.chn" rel="noopener">cafef.vn</a></li>
@@ -318,6 +318,7 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
     <li>TikTok Shop Seller University Vietnam, AI-generated product images policy. <a href="https://seller-vn.tiktok.com/university/essay?knowledge_id=6832782790018833&amp;lang=vi-VN" rel="noopener">seller-vn.tiktok.com</a></li>
     <li>Google, Gemini API pricing. <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener">ai.google.dev</a></li>
     <li>Vietcombank, exchange rates, 15/12/2026. <a href="https://www.vietcombank.com.vn/vi-VN/KHCN/Cong-cu-tien-ich/Ty-gia" rel="noopener">vietcombank.com.vn</a></li>
+  <li>Bank Indonesia, JISDOR rate, 14/12/2026: Rp 18,421.00 per US$1. <a href="https://www.bi.go.id/en/statistik/informasi-kurs/jisdor/default.aspx" rel="noopener">bi.go.id</a></li>
   </ol>
 </div></footer>
 
@@ -325,17 +326,21 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
 (function(){
 var RATE=26180; // VND per USD, Vietcombank selling rate 15/12/2026
 var fmtV=function(n){return n.toLocaleString('en-US')};
-var usd=function(n,d){return '\u2248 US$'+(n/RATE).toLocaleString('en-US',{minimumFractionDigits:d||2,maximumFractionDigits:d||2})};
-document.getElementById('rateTxt').textContent=fmtV(RATE);
-document.getElementById('costG').innerHTML='VND 900<br><small style="font-size:11px;font-family:Manrope">'+usd(900,3)+'</small>';
+var U=function(n,d){return 'US$'+(n/RATE).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var V=function(n){return '\u2248 VND '+fmtV(n)};
+document.getElementById('gmU').textContent=U(162750,2)+' ('+V(162750)+')';
+document.getElementById('fixU').textContent=U(15000000,0)+' ('+V(15000000).replace('VND ','VND ')+')';
+document.getElementById('costG').innerHTML=U(900,3)+'<br><small style="font-size:11px;font-family:Manrope;font-weight:700">'+V(900)+'</small>';
+document.getElementById('econNote').textContent='Team assumptions: fixed cost '+U(15000000,0)+' per month (estimate); payment fee about '+U(6000,2)+' per customer, so contribution per Basic customer is '+U(156750,2)+' at full use. AI cost basis: Gemini 3.1 Flash Lite Image, US$0.0336 per 1K image [7]. Margin range 89.0% to 11.4% across '+U(210,3)+' to '+U(1758,3)+' per generation. All USD figures are converted from our VND assumptions at the footer rate.';
 var plans=[
- {n:'Free trial',v:0,sub:'one time',li:['3 approved images','One time only'],u:'US$0'},
- {n:'Basic',v:299000,sub:'VND / month',li:['50 approved images','Vietnamese listing copy'],hl:1,b:'MAIN PLAN'},
- {n:'Pro',v:999000,sub:'VND / month',li:['180 approved images','Bulk creation']},
- {n:'Credit pack',v:200000,sub:'VND, one time',li:['30 approved images','One-time pack']}
+ {n:'Free trial',free:1,sub:'one time',li:['3 approved images','One time only']},
+ {n:'Basic',v:299000,li:['50 approved images','Vietnamese listing copy'],hl:1,b:'MAIN PLAN'},
+ {n:'Pro',v:999000,li:['180 approved images','Bulk creation']},
+ {n:'Credit pack',v:200000,once:1,li:['30 approved images','One-time pack']}
 ];
 document.getElementById('plans').innerHTML=plans.map(function(p){
- return '<div class="plan'+(p.hl?' hl':'')+'">'+(p.b?'<span class="badge">'+p.b+'</span>':'')+'<h3>'+p.n+'</h3><div class="vnd">VND '+fmtV(p.v)+'<small>'+p.sub+'</small></div><div class="usd">'+(p.u||usd(p.v))+(p.v?(p.sub.indexOf('month')>-1?' / month':''):'')+'</div><ul>'+p.li.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+ var main=p.free?'Free':U(p.v,2), unit=p.free?'(3 images)':(p.once?'one time':'/ month'), sec=p.free?'':V(p.v);
+ return '<div class="plan'+(p.hl?' hl':'')+'">'+(p.b?'<span class="badge">'+p.b+'</span>':'')+'<h3>'+p.n+'</h3><div class="vnd">'+main+' <span class="u">'+unit+'</span></div>'+(sec?'<div class="usd">'+sec+'</div>':'<div class="usd">&nbsp;</div>')+'<ul>'+p.li.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
 // DEMO
 var $=function(i){return document.getElementById(i)};
 var RAW=document.querySelector('#pickSample img').src, STUDIO=document.querySelector('.ba .ph:last-child img').src;

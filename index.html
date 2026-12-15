@@ -276,11 +276,11 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
 
 <section id="pricing"><div class="wrap">
   <div class="sh"><span class="n">03</span><h2>Plans: pay for approved images only</h2><span class="l"></span></div>
-  <p class="lead">Quotas count approved images (passed the Fidelity Check and approved by the seller), not attempts. Proposed prices, to be tested with sellers.</p>
+  <p class="lead">Quotas count approved images (passed the Fidelity Check and approved by the seller), not attempts. Proposed prices, set in USD, to be tested with sellers.</p>
   <div class="plans" id="plans"></div>
   <div class="econ">
-    <div><b>54.4%</b><span>Basic gross margin at full use: <span id="gmU"></span> per customer per month</span></div>
-    <div><b>96</b><span>Basic customers to break even (72 at 60% use), covering <span id="fixU"></span> fixed cost per month</span></div>
+    <div><b>56.6%</b><span>Basic gross margin at full use: <span id="gmU"></span> per customer per month (74.0% at 60% use)</span></div>
+    <div><b>88</b><span>Basic customers to break even (67 at 60% use), covering <span id="fixU"></span> fixed cost per month</span></div>
     <div><b id="costG"></b><span>assumed AI cost per generation, 3 attempts per approved image</span></div>
   </div>
   <p class="note" id="econNote"></p>
@@ -299,7 +299,7 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
   <div class="kpis"><div class="lbl" style="margin:0">Pilot targets, not results</div>
     <div><b>Before launch:</b> interview 15 small sellers and 15 shoppers (planned, no data yet).</div>
     <div><b>MVP:</b> at least 80% of test images approved within 3 attempts; 100% of exported images carry an AI label and machine-readable mark.</div>
-    <div><b>Closed beta:</b> 50 shops, at least 10 willing to pay. <b>Launch:</b> 96 paying Basic customers.</div></div>
+    <div><b>Closed beta:</b> 50 shops, at least 10 willing to pay. <b>Launch:</b> 88 paying Basic customers.</div></div>
 </div></section>
 
 <footer class="team"><div class="wrap">
@@ -307,7 +307,7 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
   <p>Ho Chi Minh City University of Economics and Finance (UEF), Vietnam</p>
   <p>IDPC 2026 · DigiBiZ Fiesta 2026 · Universitas Muhammadiyah Yogyakarta · Theme: Digital Entrepreneurship: Building a Sustainable Tomorrow</p>
   <hr class="sep">
-  <p class="small"><b>Currency:</b> USD is the main unit. US$1 = 26,180 VND (Vietcombank selling rate, 15/12/2026) [8] ≈ 18,421 IDR (Bank Indonesia JISDOR, 14/12/2026, the latest published rate) [9]. VND and IDR figures are secondary conversions, rounded and for reference only.</p>
+  <p class="small"><b>Currency:</b> Prices are set in USD, the main unit. VND and IDR figures are rounded conversions at US$1 = 26,180 VND (Vietcombank selling rate, 15/12/2026) [8] ≈ 18,421 IDR (Bank Indonesia JISDOR, 14/12/2026, the latest published rate) [9], for reference only.</p>
   <p class="small">This is a concept prototype built for the competition. Prices are proposed, costs are team assumptions, and the checks shown are a design mock-up. Photos in the demo are AI-generated for illustration.</p>
   <ol>
     <li>CafeF (Metric data), 27/07/2026. <a href="https://cafef.vn/moi-ngay-co-khoang-420-shop-len-san-tmdt-viet-nua-dau-nam-bo-tui-gan-292000-ty-dong-188260727134515573.chn" rel="noopener">cafef.vn</a></li>
@@ -324,22 +324,22 @@ hr.sep{border:0;border-top:1px solid rgba(93,242,192,.25);margin:16px 0}
 
 <script>
 (function(){
-var RATE=26180; // VND per USD, Vietcombank selling rate 15/12/2026
+var RATE=26180; // VND per USD (Vietcombank selling rate 15/12/2026); used only for the secondary VND/USD conversion of source statistics
 var fmtV=function(n){return n.toLocaleString('en-US')};
-var U=function(n,d){return 'US$'+(n/RATE).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 var V=function(n){return '\u2248 VND '+fmtV(n)};
-document.getElementById('gmU').textContent=U(162750,2)+' ('+V(162750)+')';
-document.getElementById('fixU').textContent=U(15000000,0)+' ('+V(15000000).replace('VND ','VND ')+')';
-document.getElementById('costG').innerHTML=U(900,3)+'<br><small style="font-size:11px;font-family:Manrope;font-weight:700">'+V(900)+'</small>';
-document.getElementById('econNote').textContent='Team assumptions: fixed cost '+U(15000000,0)+' per month (estimate); payment fee about '+U(6000,2)+' per customer, so contribution per Basic customer is '+U(156750,2)+' at full use. AI cost basis: Gemini 3.1 Flash Lite Image, US$0.0336 per 1K image [7]. Margin range 89.0% to 11.4% across '+U(210,3)+' to '+U(1758,3)+' per generation. All USD figures are converted from our VND assumptions at the footer rate.';
+var USDP=function(n,d){return 'US$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+document.getElementById('gmU').textContent=USDP(6.79,2)+' ('+V(177800)+')';
+document.getElementById('fixU').textContent=USDP(573,0)+' ('+V(15000000)+', about '+USDP(1055,0)+' monthly revenue at break-even)';
+document.getElementById('costG').innerHTML=USDP(0.0344,4)+'<br><small style="font-size:11px;font-family:Manrope;font-weight:700">'+V(900)+'</small>';
+document.getElementById('econNote').textContent='Prices are set in USD; VND amounts are rounded conversions. Pro gross margin at full use is 53.2% and the credit pack 61.0%. After a payment fee of about '+USDP(0.23,2)+' ('+V(6000)+') per customer, Basic contributes '+USDP(6.56,2)+' ('+V(171700)+') per month at full use. Free-trial AI cost: about '+USDP(0.312,3)+' per trial, or about '+USDP(6.24,2)+' per paying customer at an assumed 5% conversion (AI cost only, no marketing). AI cost basis: Gemini 3.1 Flash Lite Image, US$0.0336 per 1K image [7], rounded up to '+USDP(0.0344,4)+' per generation. Sensitivity: Basic gross margin ranges from 89.6% ('+USDP(0.008,3)+' per generation) to 15.8% ('+USDP(0.067,3)+' per generation). Fixed cost and fees are team estimates.';
 var plans=[
- {n:'Free trial',free:1,sub:'one time',li:['3 approved images','One time only']},
- {n:'Basic',v:299000,li:['50 approved images','Vietnamese listing copy'],hl:1,b:'MAIN PLAN'},
- {n:'Pro',v:999000,li:['180 approved images','Bulk creation']},
- {n:'Credit pack',v:200000,once:1,li:['30 approved images','One-time pack']}
+ {n:'Free trial',free:1,li:['3 approved images','One time only']},
+ {n:'Basic',usd:11.99,vnd:313900,li:['50 approved images','Vietnamese listing copy'],hl:1,b:'MAIN PLAN'},
+ {n:'Pro',usd:39.99,vnd:1046900,li:['180 approved images','Bulk creation']},
+ {n:'Credit pack',usd:7.99,vnd:209200,once:1,li:['30 approved images','One-time pack']}
 ];
 document.getElementById('plans').innerHTML=plans.map(function(p){
- var main=p.free?'Free':U(p.v,2), unit=p.free?'(3 images)':(p.once?'one time':'/ month'), sec=p.free?'':V(p.v);
+ var main=p.free?'Free':USDP(p.usd,2), unit=p.free?'(3 images)':(p.once?'one time':'/ month'), sec=p.free?'':V(p.vnd);
  return '<div class="plan'+(p.hl?' hl':'')+'">'+(p.b?'<span class="badge">'+p.b+'</span>':'')+'<h3>'+p.n+'</h3><div class="vnd">'+main+' <span class="u">'+unit+'</span></div>'+(sec?'<div class="usd">'+sec+'</div>':'<div class="usd">&nbsp;</div>')+'<ul>'+p.li.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
 // DEMO
 var $=function(i){return document.getElementById(i)};
